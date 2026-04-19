@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyager for Claude</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+
+    <div class="popup__header">
+      <img src="../icons/icon-48.png" alt="" class="popup__icon" width="24" height="24" />
+      <h1 class="popup__title">Voyager</h1>
+      <span class="popup__version">v0.1.0</span>
+    </div>
+
+    <div class="popup__stats" id="popup-stats">
+      <div class="popup__stat">
+        <span class="popup__stat-value" id="stat-folders">—</span>
+        <span class="popup__stat-label">Folders</span>
+      </div>
+      <div class="popup__stat">
+        <span class="popup__stat-value" id="stat-prompts">—</span>
+        <span class="popup__stat-label">Prompts</span>
+      </div>
+      <div class="popup__stat">
+        <span class="popup__stat-value" id="stat-starred">—</span>
+        <span class="popup__stat-label">Starred</span>
+      </div>
+    </div>
+
+    <div class="popup__actions">
+      <button id="btn-open-claude" class="popup__btn popup__btn--primary">Open Claude</button>
+      <button id="btn-settings"    class="popup__btn">Settings</button>
+    </div>
+
+    <div class="popup__footer">
+      All data stored locally &bull; No external servers
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

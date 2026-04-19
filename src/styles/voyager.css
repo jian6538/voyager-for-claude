@@ -1,0 +1,1084 @@
+/* =============================================================
+   Voyager for Claude — injected stylesheet
+   All classes prefixed with `voyager-` to avoid collisions.
+   ============================================================= */
+
+/* ── Design tokens (dark mode default) ─────────────────────── */
+:root {
+  --voyager-bg:             #1b1b2f;
+  --voyager-surface:        #1e2a3a;
+  --voyager-surface-hover:  #253347;
+  --voyager-accent:         #e2a03f;
+  --voyager-accent-hover:   #f0b050;
+  --voyager-text:           #e8eaed;
+  --voyager-text-muted:     #8892a4;
+  --voyager-human:          #e2a03f;
+  --voyager-assistant:      #0ea5e9;
+  --voyager-star:           #facc15;
+  --voyager-danger:         #ef4444;
+  --voyager-border:         rgba(255, 255, 255, 0.08);
+  --voyager-radius:         8px;
+  --voyager-radius-sm:      4px;
+  --voyager-shadow:         0 4px 24px rgba(0, 0, 0, 0.35);
+  --voyager-blur:           blur(12px);
+  --voyager-transition:     180ms ease;
+}
+
+/* ── Light mode override ────────────────────────────────────── */
+/* Triggered when Claude adds its own light-mode class or OS preference */
+@media (prefers-color-scheme: light) {
+  :root {
+    --voyager-bg:             #f5f5f5;
+    --voyager-surface:        #ffffff;
+    --voyager-surface-hover:  #f0f0f0;
+    --voyager-accent:         #d97706;
+    --voyager-accent-hover:   #b45309;
+    --voyager-text:           #1a1a2e;
+    --voyager-text-muted:     #6b7280;
+    --voyager-border:         rgba(0, 0, 0, 0.08);
+    --voyager-shadow:         0 4px 24px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Also honour Claude's own light-mode class on <html> */
+html.light :root,
+html[data-theme="light"] :root {
+  --voyager-bg:             #f5f5f5;
+  --voyager-surface:        #ffffff;
+  --voyager-surface-hover:  #f0f0f0;
+  --voyager-accent:         #d97706;
+  --voyager-accent-hover:   #b45309;
+  --voyager-text:           #1a1a2e;
+  --voyager-text-muted:     #6b7280;
+  --voyager-border:         rgba(0, 0, 0, 0.08);
+  --voyager-shadow:         0 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ── data-voyager-theme attribute scoping (set by JS detectTheme()) ── */
+/* These override :root so our injected JS theme-detection wins over  */
+/* the media query fallback, giving instant response to Claude toggles. */
+[data-voyager-theme="dark"] {
+  --voyager-bg:             #1b1b2f;
+  --voyager-surface:        #1e2a3a;
+  --voyager-surface-hover:  #253347;
+  --voyager-accent:         #e2a03f;
+  --voyager-accent-hover:   #f0b050;
+  --voyager-text:           #e8eaed;
+  --voyager-text-muted:     #8892a4;
+  --voyager-human:          #e2a03f;
+  --voyager-assistant:      #0ea5e9;
+  --voyager-star:           #facc15;
+  --voyager-danger:         #ef4444;
+  --voyager-border:         rgba(255, 255, 255, 0.08);
+  --voyager-shadow:         0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-voyager-theme="light"] {
+  --voyager-bg:             #f5f5f5;
+  --voyager-surface:        #ffffff;
+  --voyager-surface-hover:  #f0f0f0;
+  --voyager-accent:         #d97706;
+  --voyager-accent-hover:   #b45309;
+  --voyager-text:           #1a1a2e;
+  --voyager-text-muted:     #6b7280;
+  --voyager-human:          #d97706;
+  --voyager-assistant:      #0284c7;
+  --voyager-star:           #d97706;
+  --voyager-danger:         #dc2626;
+  --voyager-border:         rgba(0, 0, 0, 0.08);
+  --voyager-shadow:         0 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Floating toolbar ───────────────────────────────────────── */
+.voyager-toolbar {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+
+  padding: 6px 8px;
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius);
+  box-shadow: var(--voyager-shadow);
+  backdrop-filter: var(--voyager-blur);
+  -webkit-backdrop-filter: var(--voyager-blur);
+
+  /* Slightly dimmed until hovered — non-intrusive */
+  opacity: 0.72;
+  transition: opacity var(--voyager-transition);
+}
+
+.voyager-toolbar:hover {
+  opacity: 1;
+}
+
+/* ── Toolbar buttons ────────────────────────────────────────── */
+.voyager-toolbar__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: var(--voyager-radius-sm);
+  color: var(--voyager-text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: background var(--voyager-transition), color var(--voyager-transition),
+              transform var(--voyager-transition), box-shadow var(--voyager-transition);
+}
+
+.voyager-toolbar__btn:hover {
+  background: var(--voyager-surface-hover);
+  color: var(--voyager-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.voyager-toolbar__btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ── Tooltip via title attribute fallback is browser-native,   */
+/*    but we add a custom CSS tooltip for prettier styling.     */
+.voyager-toolbar__btn::after {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  white-space: nowrap;
+
+  padding: 4px 8px;
+  background: var(--voyager-bg);
+  color: var(--voyager-text);
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  border-radius: var(--voyager-radius-sm);
+  box-shadow: var(--voyager-shadow);
+  border: 1px solid var(--voyager-border);
+
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--voyager-transition), transform var(--voyager-transition);
+}
+
+.voyager-toolbar__btn:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Toast notifications ────────────────────────────────────── */
+.voyager-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+  z-index: 100000;
+
+  padding: 10px 18px;
+  background: var(--voyager-surface);
+  color: var(--voyager-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  border-radius: var(--voyager-radius);
+  border-left: 3px solid var(--voyager-accent);
+  box-shadow: var(--voyager-shadow);
+
+  /* Start hidden — JS adds .voyager-toast--visible to trigger slide-down */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.voyager-toast--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Timeline navigation ────────────────────────────────────── */
+.voyager-timeline {
+  position: fixed;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 99998;
+  padding: 12px 4px;
+}
+
+/* Vertical connector line drawn behind the dots */
+.voyager-timeline__track {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--voyager-border);
+  border-radius: 1px;
+}
+
+@keyframes voyager-node-in {
+  from { opacity: 0; transform: scale(0); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.voyager-timeline__node {
+  animation: voyager-node-in 200ms ease both;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: transform var(--voyager-transition), box-shadow var(--voyager-transition);
+}
+
+.voyager-timeline__node--human {
+  background: var(--voyager-human);
+}
+
+.voyager-timeline__node--assistant {
+  background: var(--voyager-assistant);
+}
+
+/* The dot nearest the viewport centre gets a subtle scale + glow */
+.voyager-timeline__node--active {
+  transform: scale(1.5);
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Starred dots get a gold halo */
+.voyager-timeline__node--starred {
+  box-shadow: 0 0 6px var(--voyager-star);
+  border: 2px solid var(--voyager-star);
+}
+
+.voyager-timeline__node:hover {
+  transform: scale(1.4);
+}
+
+/* Preview tooltip — shown to the left of the timeline on hover */
+.voyager-timeline__preview {
+  position: fixed;
+  display: none;
+  max-width: 280px;
+  padding: 8px 12px;
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius);
+  color: var(--voyager-text);
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: var(--voyager-shadow);
+  z-index: 100000;
+  pointer-events: none;
+}
+
+/* ── Folder manager ─────────────────────────────────────────── */
+.voyager-folders {
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--voyager-border);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--voyager-text);
+}
+
+.voyager-folders__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px 6px;
+}
+
+.voyager-folders__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--voyager-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.voyager-folders__add-btn {
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius-sm);
+  color: var(--voyager-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--voyager-transition), color var(--voyager-transition);
+}
+
+.voyager-folders__add-btn:hover {
+  background: var(--voyager-surface-hover);
+  color: var(--voyager-accent);
+}
+
+.voyager-folders__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.voyager-folders__empty {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--voyager-text-muted);
+  font-style: italic;
+}
+
+/* Folder row */
+.voyager-folders__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: background var(--voyager-transition), border-color var(--voyager-transition);
+}
+
+.voyager-folders__row:hover {
+  background: var(--voyager-surface-hover);
+}
+
+/* Visual feedback when a dragged chat hovers over this folder */
+.voyager-folders__row--dragover {
+  background: var(--voyager-surface-hover);
+  border-left-color: var(--voyager-accent);
+}
+
+.voyager-folders__icon {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.voyager-folders__name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.voyager-folders__badge {
+  font-size: 10px;
+  color: var(--voyager-text-muted);
+  background: var(--voyager-surface-hover);
+  border-radius: 10px;
+  padding: 1px 5px;
+  min-width: 16px;
+  text-align: center;
+}
+
+/* Collapsible chat list — hidden by default, shown when folder is expanded */
+.voyager-folders__chats {
+  display: none;
+  flex-direction: column;
+}
+
+.voyager-folders__folder--expanded > .voyager-folders__chats {
+  display: flex;
+}
+
+.voyager-folders__chat-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: background var(--voyager-transition);
+}
+
+.voyager-folders__chat-item:hover {
+  background: var(--voyager-surface-hover);
+}
+
+.voyager-folders__chat-label {
+  flex: 1;
+  font-size: 12px;
+  color: var(--voyager-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.voyager-folders__chat-remove {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: var(--voyager-text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity var(--voyager-transition), color var(--voyager-transition);
+}
+
+.voyager-folders__chat-item:hover .voyager-folders__chat-remove {
+  opacity: 1;
+}
+
+.voyager-folders__chat-remove:hover {
+  color: var(--voyager-danger);
+}
+
+/* ── Context menu ───────────────────────────────────────────── */
+.voyager-context-menu {
+  position: fixed;
+  z-index: 100002;
+  min-width: 160px;
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius);
+  box-shadow: var(--voyager-shadow);
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+}
+
+.voyager-context-menu__item {
+  padding: 8px 14px;
+  cursor: pointer;
+  color: var(--voyager-text);
+  transition: background var(--voyager-transition);
+}
+
+.voyager-context-menu__item:hover {
+  background: var(--voyager-surface-hover);
+}
+
+/* ── Drag & drop ────────────────────────────────────────────── */
+/* Applied to sidebar chat links while being dragged */
+.voyager-dragging {
+  opacity: 0.5;
+}
+
+/* ── Prompt Vault ───────────────────────────────────────────── */
+
+/* Semi-transparent backdrop — clicking it closes the panel */
+.voyager-vault-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 99999;
+  /* Start invisible; JS adds --visible after a frame */
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.voyager-vault-overlay--visible {
+  opacity: 1;
+}
+
+/* Slide-in panel from the right edge */
+.voyager-vault {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  max-width: 100vw;
+  background: var(--voyager-bg);
+  border-left: 1px solid var(--voyager-border);
+  box-shadow: var(--voyager-shadow);
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+  backdrop-filter: var(--voyager-blur);
+  -webkit-backdrop-filter: var(--voyager-blur);
+  /* Start off-screen; JS adds --open after a frame */
+  transform: translateX(100%);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.voyager-vault--open {
+  transform: translateX(0);
+}
+
+.voyager-vault__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--voyager-border);
+  flex-shrink: 0;
+}
+
+.voyager-vault__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--voyager-accent);
+  margin: 0;
+}
+
+.voyager-vault__close {
+  background: transparent;
+  border: none;
+  color: var(--voyager-text-muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+  transition: color var(--voyager-transition);
+}
+
+.voyager-vault__close:hover {
+  color: var(--voyager-text);
+}
+
+/* Search input */
+.voyager-vault__search {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  margin: 10px 12px 6px;
+  width: calc(100% - 24px);
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius-sm);
+  color: var(--voyager-text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--voyager-transition);
+}
+
+.voyager-vault__search:focus {
+  border-color: var(--voyager-accent);
+}
+
+/* Tag cloud */
+.voyager-vault__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 12px 8px;
+  flex-shrink: 0;
+}
+
+.voyager-vault__tag {
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--voyager-border);
+  background: var(--voyager-surface);
+  color: var(--voyager-text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background var(--voyager-transition), color var(--voyager-transition);
+}
+
+.voyager-vault__tag:hover {
+  background: var(--voyager-surface-hover);
+  color: var(--voyager-text);
+}
+
+.voyager-vault__tag--active {
+  background: var(--voyager-accent);
+  color: #fff;
+  border-color: var(--voyager-accent);
+}
+
+/* Action buttons row */
+.voyager-vault__actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 10px;
+  flex-shrink: 0;
+}
+
+.voyager-vault__action-btn {
+  flex: 1;
+  padding: 6px 8px;
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius-sm);
+  color: var(--voyager-text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--voyager-transition), border-color var(--voyager-transition);
+}
+
+.voyager-vault__action-btn:hover {
+  background: var(--voyager-surface-hover);
+  border-color: var(--voyager-accent);
+}
+
+/* Scrollable prompt list */
+.voyager-vault__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 12px 16px;
+}
+
+.voyager-vault__empty {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--voyager-text-muted);
+  font-style: italic;
+  font-size: 13px;
+}
+
+/* Individual prompt card */
+.voyager-vault__card {
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  transition: border-color var(--voyager-transition), background var(--voyager-transition);
+}
+
+.voyager-vault__card:hover {
+  background: var(--voyager-surface-hover);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.voyager-vault__card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.voyager-vault__card-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--voyager-text);
+  flex: 1;
+}
+
+.voyager-vault__card-actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.voyager-vault__card-btn {
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--voyager-radius-sm);
+  opacity: 0.6;
+  transition: opacity var(--voyager-transition), background var(--voyager-transition);
+}
+
+.voyager-vault__card-btn:hover {
+  opacity: 1;
+  background: var(--voyager-surface-hover);
+}
+
+.voyager-vault__card-preview {
+  font-size: 12px;
+  color: var(--voyager-text-muted);
+  line-height: 1.5;
+  margin-bottom: 6px;
+  /* Prevent very long lines from overflowing the card */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.voyager-vault__card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Tiny tag pill on each card */
+.voyager-vault__card-tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(226, 160, 63, 0.15);
+  color: var(--voyager-accent);
+  border: 1px solid rgba(226, 160, 63, 0.3);
+}
+
+/* ── Prompt form modal ──────────────────────────────────────── */
+
+/* Full-screen backdrop for the add/edit form */
+.voyager-vault__form-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* Centered form card */
+.voyager-vault__form {
+  background: var(--voyager-bg);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius);
+  box-shadow: var(--voyager-shadow);
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.voyager-vault__form h3 {
+  margin: 0 0 4px;
+  color: var(--voyager-text);
+  font-size: 15px;
+}
+
+.voyager-vault__form-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius-sm);
+  color: var(--voyager-text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--voyager-transition);
+}
+
+.voyager-vault__form-input:focus {
+  border-color: var(--voyager-accent);
+}
+
+/* Monospace textarea so prompts look like code/text blocks */
+.voyager-vault__form-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius-sm);
+  color: var(--voyager-text);
+  font-size: 12px;
+  font-family: 'Menlo', 'Monaco', 'Consolas', monospace;
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--voyager-transition);
+}
+
+.voyager-vault__form-textarea:focus {
+  border-color: var(--voyager-accent);
+}
+
+.voyager-vault__form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.voyager-vault__form-cancel {
+  padding: 7px 16px;
+  background: transparent;
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius-sm);
+  color: var(--voyager-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--voyager-transition);
+}
+
+.voyager-vault__form-cancel:hover {
+  background: var(--voyager-surface-hover);
+}
+
+.voyager-vault__form-save {
+  padding: 7px 16px;
+  background: var(--voyager-accent);
+  border: none;
+  border-radius: var(--voyager-radius-sm);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--voyager-transition);
+}
+
+.voyager-vault__form-save:hover {
+  background: var(--voyager-accent-hover);
+}
+
+/* ── Width adjuster ─────────────────────────────────────────── */
+/* Floating row anchored just above the toolbar */
+/* z-index hierarchy: 99997 width-control < 99998 timeline < 99999 toolbar */
+/*                    < 100000 vault < 100001 vault-form < 100002 context-menu */
+.voyager-width-control {
+  position: fixed;
+  bottom: 64px;
+  right: 20px;
+  z-index: 99997;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 14px;
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius);
+  box-shadow: var(--voyager-shadow);
+  backdrop-filter: var(--voyager-blur);
+  -webkit-backdrop-filter: var(--voyager-blur);
+
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--voyager-text);
+}
+
+.voyager-width-control__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 180px;
+  height: 4px;
+  background: var(--voyager-border);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.voyager-width-control__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--voyager-accent);
+  cursor: pointer;
+  transition: background var(--voyager-transition), transform var(--voyager-transition);
+}
+
+.voyager-width-control__slider::-webkit-slider-thumb:hover {
+  background: var(--voyager-accent-hover);
+  transform: scale(1.2);
+}
+
+.voyager-width-control__slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: var(--voyager-accent);
+  cursor: pointer;
+}
+
+.voyager-width-control__label {
+  font-family: 'Menlo', 'Monaco', 'Consolas', monospace;
+  font-size: 12px;
+  color: var(--voyager-text-muted);
+  min-width: 48px;
+  text-align: right;
+}
+
+/* ── Pin buttons on messages ────────────────────────────────── */
+/* Injected into each message turn container via renderPinButtons() */
+.voyager-pin-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+  padding: 0;
+
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius-sm);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0.75;
+  transition: opacity var(--voyager-transition), background var(--voyager-transition),
+              border-color var(--voyager-transition);
+}
+
+/* Show on hover of the parent message turn */
+[data-voyager-pin-wired]:hover .voyager-pin-btn {
+  display: flex;
+}
+
+.voyager-pin-btn:hover {
+  opacity: 1;
+  background: var(--voyager-surface-hover);
+  border-color: var(--voyager-accent);
+}
+
+/* Pinned state — always visible, accent colour */
+.voyager-pin-btn--active {
+  display: flex !important;
+  border-color: var(--voyager-accent);
+  color: var(--voyager-accent);
+  opacity: 1;
+}
+
+/* ── Pins panel ─────────────────────────────────────────────── */
+/* z-index 99996 — sits below timeline (99998) and toolbar (99999) */
+.voyager-pins-panel {
+  position: fixed;
+  top: 56px;
+  right: 0;
+  width: 288px;
+  height: calc(100vh - 56px - 68px);
+  z-index: 99996;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: var(--voyager-bg);
+  border-left: 1px solid var(--voyager-border);
+  box-shadow: var(--voyager-shadow);
+  font-family: system-ui, -apple-system, sans-serif;
+  backdrop-filter: var(--voyager-blur);
+  -webkit-backdrop-filter: var(--voyager-blur);
+
+  transform: translateX(100%);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.voyager-pins-panel--open {
+  transform: translateX(0);
+}
+
+.voyager-pins-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--voyager-border);
+  flex-shrink: 0;
+}
+
+.voyager-pins-panel__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--voyager-accent);
+  flex: 1;
+}
+
+.voyager-pins-panel__count {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--voyager-accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 1px 7px;
+}
+
+.voyager-pins-panel__close {
+  background: transparent;
+  border: none;
+  color: var(--voyager-text-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+  transition: color var(--voyager-transition);
+}
+
+.voyager-pins-panel__close:hover {
+  color: var(--voyager-text);
+}
+
+.voyager-pins-panel__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.voyager-pins-panel__empty {
+  padding: 28px 8px;
+  text-align: center;
+  color: var(--voyager-text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.voyager-pins-panel__card {
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color var(--voyager-transition), background var(--voyager-transition);
+}
+
+.voyager-pins-panel__card:hover {
+  border-color: var(--voyager-accent);
+  background: var(--voyager-surface-hover);
+}
+
+.voyager-pins-panel__card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.voyager-pins-panel__card-role {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--voyager-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.voyager-pins-panel__card-unpin {
+  background: transparent;
+  border: none;
+  color: var(--voyager-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+  transition: color var(--voyager-transition);
+}
+
+.voyager-pins-panel__card-unpin:hover {
+  color: var(--voyager-danger);
+}
+
+.voyager-pins-panel__card-text {
+  font-size: 12px;
+  color: var(--voyager-text);
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+}

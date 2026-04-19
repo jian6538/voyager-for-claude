@@ -1,0 +1,298 @@
+/* Voyager options page — design tokens mirrored from voyager.css */
+:root {
+  --voyager-bg:            #1b1b2f;
+  --voyager-surface:       #1e2a3a;
+  --voyager-surface-hover: #253347;
+  --voyager-accent:        #e2a03f;
+  --voyager-accent-hover:  #f0b050;
+  --voyager-text:          #e8eaed;
+  --voyager-text-muted:    #8892a4;
+  --voyager-danger:        #ef4444;
+  --voyager-border:        rgba(255, 255, 255, 0.08);
+  --voyager-radius:        8px;
+  --voyager-radius-sm:     4px;
+  --voyager-shadow:        0 4px 24px rgba(0, 0, 0, 0.35);
+  --voyager-transition:    180ms ease;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --voyager-bg:            #f5f5f5;
+    --voyager-surface:       #ffffff;
+    --voyager-surface-hover: #f0f0f0;
+    --voyager-accent:        #d97706;
+    --voyager-text:          #1a1a2e;
+    --voyager-text-muted:    #6b7280;
+    --voyager-border:        rgba(0, 0, 0, 0.08);
+    --voyager-shadow:        0 4px 24px rgba(0, 0, 0, 0.1);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--voyager-bg);
+  color: var(--voyager-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 32px 16px 64px;
+}
+
+/* ── Layout container ── */
+.opts {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Page header ── */
+.opts__header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--voyager-border);
+}
+
+.opts__heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--voyager-accent);
+  flex: 1;
+}
+
+.opts__version {
+  font-size: 12px;
+  color: var(--voyager-text-muted);
+}
+
+/* ── Section ── */
+.opts__section {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--voyager-border);
+}
+
+.opts__section:last-child {
+  border-bottom: none;
+}
+
+.opts__section-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--voyager-text-muted);
+  margin-bottom: 16px;
+}
+
+/* ── Toggle checkboxes ── */
+.opts__toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: var(--voyager-radius-sm);
+  transition: background var(--voyager-transition);
+  margin-bottom: 4px;
+}
+
+.opts__toggle:hover {
+  background: var(--voyager-surface);
+}
+
+.opts__toggle input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--voyager-accent);
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.opts__toggle-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.opts__toggle-label strong {
+  color: var(--voyager-text);
+  font-size: 14px;
+}
+
+.opts__toggle-label small {
+  color: var(--voyager-text-muted);
+  font-size: 12px;
+}
+
+/* ── Width slider row ── */
+.opts__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.opts__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 4px;
+  background: var(--voyager-border);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.opts__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--voyager-accent);
+  cursor: pointer;
+  transition: background var(--voyager-transition), transform var(--voyager-transition);
+}
+
+.opts__slider::-webkit-slider-thumb:hover {
+  background: var(--voyager-accent-hover);
+  transform: scale(1.15);
+}
+
+.opts__slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background: var(--voyager-accent);
+  cursor: pointer;
+}
+
+.opts__slider-label {
+  font-family: 'Menlo', 'Monaco', 'Consolas', monospace;
+  font-size: 13px;
+  color: var(--voyager-text-muted);
+  min-width: 52px;
+  text-align: right;
+}
+
+/* ── Hint text ── */
+.opts__hint {
+  font-size: 12px;
+  color: var(--voyager-text-muted);
+}
+
+/* ── Theme select ── */
+.opts__select {
+  padding: 8px 10px;
+  background: var(--voyager-surface);
+  border: 1px solid var(--voyager-border);
+  border-radius: var(--voyager-radius-sm);
+  color: var(--voyager-text);
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: border-color var(--voyager-transition);
+}
+
+.opts__select:focus {
+  border-color: var(--voyager-accent);
+}
+
+/* ── Data management buttons ── */
+.opts__data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.opts__btn {
+  padding: 8px 16px;
+  border-radius: var(--voyager-radius-sm);
+  border: 1px solid var(--voyager-border);
+  background: var(--voyager-surface);
+  color: var(--voyager-text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--voyager-transition), border-color var(--voyager-transition);
+}
+
+.opts__btn:hover {
+  background: var(--voyager-surface-hover);
+  border-color: var(--voyager-accent);
+}
+
+.opts__btn--danger {
+  color: var(--voyager-danger);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.opts__btn--danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--voyager-danger);
+}
+
+/* ── Status message ── */
+.opts__status {
+  font-size: 13px;
+  min-height: 20px;
+  transition: opacity var(--voyager-transition);
+}
+
+.opts__status--ok    { color: #4ade80; }
+.opts__status--error { color: var(--voyager-danger); }
+
+/* ── About section ── */
+.opts__section--about p {
+  color: var(--voyager-text-muted);
+  margin-bottom: 12px;
+}
+
+.opts__about-list {
+  list-style: none;
+  margin: 0 0 12px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.opts__about-list li {
+  font-size: 13px;
+  color: var(--voyager-text);
+}
+
+.opts__privacy {
+  font-size: 12px;
+  color: var(--voyager-text-muted);
+  margin-bottom: 12px !important;
+}
+
+.opts__privacy code {
+  background: var(--voyager-surface);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.opts__link {
+  font-size: 13px;
+  color: var(--voyager-accent);
+  text-decoration: none;
+}
+
+.opts__link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+*.DS_Store
+
+# Dev session files
+COWORK_PROMPT.txt
+CLAUDE.md
+
+# Phase spec files (dev reference only)
+phase-*.md
+
+# ZIP artifacts
+*.zip
+
+# Node (just in case)
+node_modules/

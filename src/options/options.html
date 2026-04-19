@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyager — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="opts">
+
+    <header class="opts__header">
+      <h1 class="opts__heading">⟐ Voyager for Claude — Settings</h1>
+      <span class="opts__version">v0.1.0</span>
+    </header>
+
+    <!-- Feature toggles -->
+    <section class="opts__section">
+      <h2 class="opts__section-title">Features</h2>
+
+      <label class="opts__toggle">
+        <input type="checkbox" id="toggle-timeline" />
+        <span class="opts__toggle-label">
+          <strong>Timeline Navigation</strong>
+          <small>Dot timeline on the right edge for quick scrolling</small>
+        </span>
+      </label>
+
+      <label class="opts__toggle">
+        <input type="checkbox" id="toggle-folders" />
+        <span class="opts__toggle-label">
+          <strong>Folder Manager</strong>
+          <small>Organise conversations into folders in the sidebar</small>
+        </span>
+      </label>
+    </section>
+
+    <!-- Width -->
+    <section class="opts__section">
+      <h2 class="opts__section-title">Chat Width</h2>
+      <div class="opts__row">
+        <input type="range" id="width-slider" min="400" max="1400" step="50" class="opts__slider" />
+        <span id="width-label" class="opts__slider-label">800px</span>
+      </div>
+      <small class="opts__hint">Default: 800 px. Drag to widen or narrow the conversation column.</small>
+    </section>
+
+    <!-- Theme -->
+    <section class="opts__section">
+      <h2 class="opts__section-title">Theme</h2>
+      <select id="theme-select" class="opts__select">
+        <option value="auto">Auto (follow system)</option>
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+      </select>
+      <small class="opts__hint">Theme switching is reserved for a future release.</small>
+    </section>
+
+    <!-- Data management -->
+    <section class="opts__section">
+      <h2 class="opts__section-title">Data Management</h2>
+
+      <div class="opts__data-actions">
+        <button id="btn-export" class="opts__btn">📤 Export all data</button>
+        <button id="btn-import" class="opts__btn">📥 Import data</button>
+        <button id="btn-reset"  class="opts__btn opts__btn--danger">🗑️ Reset all data</button>
+      </div>
+
+      <p id="data-status" class="opts__status"></p>
+    </section>
+
+    <!-- About -->
+    <section class="opts__section opts__section--about">
+      <h2 class="opts__section-title">About</h2>
+      <p>Voyager for Claude adds power-user features to claude.ai — entirely client-side, with no external servers or telemetry.</p>
+      <ul class="opts__about-list">
+        <li>📥 Chat export (JSON &amp; Markdown)</li>
+        <li>⟐ Timeline navigation</li>
+        <li>📁 Folder organisation</li>
+        <li>💾 Prompt vault</li>
+        <li>↔ Adjustable chat width</li>
+      </ul>
+      <p class="opts__privacy">All data is stored locally in your browser via <code>chrome.storage.local</code>. Nothing leaves your machine.</p>
+      <a class="opts__link" href="https://github.com/voyager-for-claude" target="_blank" rel="noopener">GitHub (placeholder)</a>
+    </section>
+
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

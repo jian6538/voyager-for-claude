@@ -1,0 +1,149 @@
+/* Voyager popup — design tokens mirrored from voyager.css */
+:root {
+  --voyager-bg:            #1b1b2f;
+  --voyager-surface:       #1e2a3a;
+  --voyager-surface-hover: #253347;
+  --voyager-accent:        #e2a03f;
+  --voyager-accent-hover:  #f0b050;
+  --voyager-text:          #e8eaed;
+  --voyager-text-muted:    #8892a4;
+  --voyager-border:        rgba(255, 255, 255, 0.08);
+  --voyager-radius:        8px;
+  --voyager-radius-sm:     4px;
+  --voyager-shadow:        0 4px 24px rgba(0, 0, 0, 0.35);
+  --voyager-transition:    180ms ease;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --voyager-bg:            #f5f5f5;
+    --voyager-surface:       #ffffff;
+    --voyager-surface-hover: #f0f0f0;
+    --voyager-accent:        #d97706;
+    --voyager-text:          #1a1a2e;
+    --voyager-text-muted:    #6b7280;
+    --voyager-border:        rgba(0, 0, 0, 0.08);
+    --voyager-shadow:        0 4px 24px rgba(0, 0, 0, 0.1);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 300px;
+  background: var(--voyager-bg);
+  color: var(--voyager-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Header ── */
+.popup__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--voyager-border);
+}
+
+.popup__icon {
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.popup__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--voyager-accent);
+  flex: 1;
+}
+
+.popup__version {
+  font-size: 11px;
+  color: var(--voyager-text-muted);
+}
+
+/* ── Stats row ── */
+.popup__stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 16px 12px;
+  background: var(--voyager-surface);
+  border-bottom: 1px solid var(--voyager-border);
+}
+
+.popup__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.popup__stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--voyager-accent);
+  line-height: 1;
+}
+
+.popup__stat-label {
+  font-size: 11px;
+  color: var(--voyager-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── Action buttons ── */
+.popup__actions {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.popup__btn {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: var(--voyager-radius-sm);
+  border: 1px solid var(--voyager-border);
+  background: var(--voyager-surface);
+  color: var(--voyager-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--voyager-transition), border-color var(--voyager-transition);
+}
+
+.popup__btn:hover {
+  background: var(--voyager-surface-hover);
+}
+
+.popup__btn--primary {
+  background: var(--voyager-accent);
+  border-color: var(--voyager-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.popup__btn--primary:hover {
+  background: var(--voyager-accent-hover);
+  border-color: var(--voyager-accent-hover);
+}
+
+/* ── Footer ── */
+.popup__footer {
+  padding: 10px 16px;
+  font-size: 11px;
+  color: var(--voyager-text-muted);
+  text-align: center;
+  border-top: 1px solid var(--voyager-border);
+}
